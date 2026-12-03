@@ -75,5 +75,13 @@ check("real clause numbers ending in 0 (6.10, 6.20) are still accepted",
       {c["clause_no"] for c in chunk_long(split_clauses([(40, "6.10 Addition in building units with existing Buildings\nSome body text that is long enough to keep.\n6.20 Discrepancy Removal\nMore body text that is long enough to keep here.")], "t.pdf"))} == {"6.10", "6.20"})
 
 failed = results.count(False)
-print(f"\n{len(results) - failed}/{len(results)} passed")
-sys.exit(1 if failed else 0)
+
+
+def test_all_checks_pass():
+    """Lets pytest run this file: every check above must have passed."""
+    assert failed == 0, f"{failed} check(s) failed"
+
+
+if __name__ == "__main__":
+    print(f"\n{len(results) - failed}/{len(results)} passed")
+    sys.exit(1 if failed else 0)
