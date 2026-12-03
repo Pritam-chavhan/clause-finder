@@ -137,8 +137,6 @@ check("table warning is shown when a clause contains a table", "flattens tables"
 fake_res["results"] = [dict(table_clauses[0], text="No tables here, just prose.", context="No tables here, just prose.")]
 check("no table warning when no clause has a table", "flattens tables" not in to_markdown(fake_res, sources_path=str(ROOT / "sources.json")))
 
-failed = [n for n, ok in results if not ok]
-
 # ---- second-pass relevance judge
 from answer import judge_answer  # noqa: E402
 _aq_j = partial(_aq, expand=True, judge=True)
@@ -179,5 +177,14 @@ check("quote still matches when the PDF split a word ('he ight')", verify_answer
 BAD = dict(ANS, evidence=[{"clause": "9.9", "quote": "maximum permissible height of 4.0 mts in the side margin"}])
 check("a quote with a changed number is still rejected", any("quote" in p for p in verify_answer(BAD, SPLIT)))
 
-print(f"\n{len(results) - len(failed)}/{len(results)} passed")
-sys.exit(1 if failed else 0)
+failed = [n for n, ok in results if not ok]  # after ALL checks, so a late failure is never missed
+
+
+def test_all_checks_pass():
+    """Lets pytest run this file: every check above must have passed."""
+    assert not failed, f"{len(failed)} check(s) failed: {failed}"
+
+
+if __name__ == "__main__":
+    print(f"\n{len(results) - len(failed)}/{len(results)} passed")
+    sys.exit(1 if failed else 0)
