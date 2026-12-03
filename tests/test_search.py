@@ -51,5 +51,13 @@ check("heading match helps: a clause whose TITLE says 'margin' ranks in the top 
       any(r["clause_no"] in ("7.1", "7.3") for r in with_titles))
 
 failed = results.count(False)
-print(f"\n{len(results) - failed}/{len(results)} passed")
-sys.exit(1 if failed else 0)
+
+
+def test_all_checks_pass():
+    """Lets pytest run this file: every check above must have passed."""
+    assert failed == 0, f"{failed} check(s) failed"
+
+
+if __name__ == "__main__":
+    print(f"\n{len(results) - failed}/{len(results)} passed")
+    sys.exit(1 if failed else 0)
