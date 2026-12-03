@@ -10,6 +10,7 @@ import time
 import streamlit as st
 
 from answer import answer_question, make_gemini_llm
+from answer_cache import AnswerCache
 from render import to_markdown
 from search import Searcher, load_clauses
 
@@ -119,6 +120,11 @@ def global_uses():
     return []
 
 
+@st.cache_resource
+def answer_cache():
+    return AnswerCache()
+
+
 def allow_ai():
     now = time.time()
     uses = global_uses()
@@ -170,14 +176,18 @@ question = st.session_state["q"].strip()
 if st.session_state.get("run") and question:
     st.session_state["run"] = False
     note, use = "", llm
-    if use is not None and not allow_ai():
-        use = None
-        note = ("> **Demo limit reached.** To keep this free demo available, the AI summary is paused for a while. "
-                "The matching original clauses are shown below.\n\n")
-    elif use is None:
-        note = "> **The AI summary is switched off in this demo.** The matching original clauses are shown below.\n\n"
-    with st.spinner("Searching the regulations and checking the answer..."):
-        result = answer_question(searcher, question, llm=use)
+    result = answer_cache().get(question) if llm is not None else None  # repeated question: no new AI call
+    if result is None:
+        if use is not None and not allow_ai():
+            use = None
+            note = ("> **Demo limit reached.** To keep this free demo available, the AI summary is paused for a while. "
+                    "The matching original clauses are shown below.\n\n")
+        elif use is None:
+            note = "> **The AI summary is switched off in this demo.** The matching original clauses are shown below.\n\n"
+        with st.spinner("Searching the regulations and checking the answer..."):
+            result = answer_question(searcher, question, llm=use)
+        if use is not None:
+            answer_cache().put(question, result)
     with st.container(border=True):
         st.markdown(f"**Your question:** {question}")
         st.markdown(note + to_markdown(result))
