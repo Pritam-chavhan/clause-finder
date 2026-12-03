@@ -1,5 +1,7 @@
 # Clause finder: plain-language search over Gujarat building regulations
 
+[![tests](https://github.com/Pritam-chavhan/clause-finder/actions/workflows/tests.yml/badge.svg)](https://github.com/Pritam-chavhan/clause-finder/actions/workflows/tests.yml)
+
 Ask a question the way you would ask a person ("Can I build right up to the edge of my land?"). The tool finds the relevant clauses, explains them in simple language, and shows the **original text, page and source** so you can check it.
 
 **Status: working prototype, not validated with real users. Research aid only, not legal or engineering advice.**
@@ -22,6 +24,7 @@ Ask a question the way you would ask a person ("Can I build right up to the edge
 | `concepts.py` | everyday-to-regulatory term map, spelling fixes, missing-detail list |
 | `search.py` | keyword, semantic and hybrid retrieval; evidence check |
 | `answer.py` | model call, answer verification, second-opinion check, refusal logic |
+| `answer_cache.py` | remembers recent checked answers so a repeated question skips the model call |
 | `render.py` | builds the page; separates original text from AI text |
 | `eval.py` | retrieval evaluation by question type, with and without the term map |
 | `eval_answers.py` | answer-step evaluation (needs a Gemini key) |
@@ -29,19 +32,19 @@ Ask a question the way you would ask a person ("Can I build right up to the edge
 | `clauses.jsonl` | the extracted clauses the demo searches |
 | `questions_part2.csv`, `questions_user20.csv` | the 45 + 20 evaluation questions with expected clauses |
 | `sources.json` | document title, authority, URL for each source |
-| `tests/` | 26 guardrail tests with fake model outputs, plus invented sample data |
+| `tests/` | 71 checks on invented sample data: 26 answer guardrails with fake model outputs, plus ingestion, search, term-map and answer-cache tests; GitHub Actions runs them on every push |
 | `docs/` | how it works, evaluation protocol, one real example answer, case note |
 
 ## Live demo
 
-**Try it: https://clause-finder.streamlit.app** (hosted on Streamlit Community Cloud). It limits the AI step per visitor and per hour; past the limit it shows the original clauses without the AI summary. The free host sleeps when unused, so the first visit can take about a minute. The app uses the same MiniLM model through ONNX (`fastembed`) so it fits the free tier; on the 38 answerable questions in the evaluation set it returned the identical top-5 clauses as the sentence-transformers version.
+**Try it: https://clause-finder.streamlit.app** (hosted on Streamlit Community Cloud). It limits the AI step per visitor and per hour; past the limit it shows the original clauses without the AI summary. The free host sleeps when unused, so the first visit can take about a minute. A repeated question (for example an example button) is served from a short-lived cache of already-checked answers, so it returns at once and does not use up the AI limit. The app uses the same MiniLM model through ONNX (`fastembed`) so it fits the free tier; on the 38 answerable questions in the evaluation set it returned the identical top-5 clauses as the sentence-transformers version.
 
 ## Run it (Colab is easiest: use the notebook)
 
 ```
 pip install -r requirements.txt
 GEMINI_API_KEY=your_key streamlit run app.py   # uses the included clauses.jsonl
-python tests/test_guardrails.py        # 26 guardrail checks, no key needed
+pytest tests                           # all 71 checks, no key needed (each file also runs with python)
 python eval.py questions.csv           # retrieval results
 GEMINI_API_KEY=your_key python eval_answers.py questions.csv
 ```
