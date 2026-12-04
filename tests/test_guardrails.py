@@ -4,7 +4,6 @@ Run from the project folder:   python tests/test_guardrails.py
 They use the invented sample regulations in tests/sample_regulations.txt, never real law.
 """
 import json
-import os
 import sys
 from pathlib import Path
 
@@ -138,7 +137,6 @@ fake_res["results"] = [dict(table_clauses[0], text="No tables here, just prose."
 check("no table warning when no clause has a table", "flattens tables" not in to_markdown(fake_res, sources_path=str(ROOT / "sources.json")))
 
 # ---- second-pass relevance judge
-from answer import judge_answer  # noqa: E402
 _aq_j = partial(_aq, expand=True, judge=True)
 
 
