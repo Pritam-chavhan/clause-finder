@@ -10,7 +10,8 @@ DISCLAIMER = ("Research aid only. Not legal, engineering or official advice. Che
 def _load_sources(path="sources.json"):
     if os.path.exists(path):
         try:
-            return json.load(open(path, encoding="utf-8"))
+            with open(path, encoding="utf-8") as fh:
+                return json.load(fh)
         except Exception:
             return []
     return []
@@ -91,7 +92,7 @@ def to_markdown(res, sources_path="sources.json"):
         full = r.get("context", r["text"])
         text = full[:1500] + ("…" if len(full) > 1500 else "")
         if r.get("n_passages", 1) > 1:
-            text += f"  *(matching passages from this clause, joined; … marks a gap)*"
+            text += "  *(matching passages from this clause, joined; … marks a gap)*"
         md.append("> " + text.replace("\n", " "))
         if src:
             md.append(f"*Version/date: {src.get('version_note', 'not verified')}. Source: {src.get('url', 'not recorded')}*")
