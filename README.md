@@ -32,7 +32,7 @@ Ask a question the way you would ask a person ("Can I build right up to the edge
 | `clauses.jsonl` | the extracted clauses the demo searches |
 | `questions_part2.csv`, `questions_user20.csv` | the 45 + 20 evaluation questions with expected clauses |
 | `sources.json` | document title, authority, URL for each source |
-| `tests/` | 71 checks on invented sample data: 26 answer guardrails with fake model outputs, plus ingestion, search, term-map and answer-cache tests; GitHub Actions runs them on every push |
+| `tests/` | 88 checks on invented sample data: 26 answer guardrails with fake model outputs, plus ingestion, search, term-map, answer-cache and answer-page tests; GitHub Actions runs them and a lint check on every push |
 | `docs/` | how it works, evaluation protocol, one real example answer, case note |
 
 ## Live demo
@@ -44,7 +44,7 @@ Ask a question the way you would ask a person ("Can I build right up to the edge
 ```
 pip install -r requirements.txt
 GEMINI_API_KEY=your_key streamlit run app.py   # uses the included clauses.jsonl
-pytest tests                           # all 71 checks, no key needed (each file also runs with python)
+pytest tests                           # all 88 checks, no key needed (each file also runs with python)
 python eval.py questions.csv           # retrieval results
 GEMINI_API_KEY=your_key python eval_answers.py questions.csv
 ```
