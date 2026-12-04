@@ -15,6 +15,8 @@ jobs:
           python-version: "3.11"
           cache: pip
       - name: Install test dependencies
-        run: pip install rank_bm25 numpy scikit-learn requests pytest
+        run: pip install rank_bm25 numpy scikit-learn requests pytest ruff
+      - name: Check for syntax errors, undefined names and unused imports
+        run: ruff check --isolated --select E9,F .
       - name: Run guardrail, ingest and search tests
         run: pytest -q tests
