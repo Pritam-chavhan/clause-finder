@@ -73,10 +73,10 @@ def valid_heading(rest):
 
 def is_toc_page(lines):
     """Early page where many lines end in a page number = a table-of-contents page."""
-    nonempty = [l for l in lines if l.strip()]
+    nonempty = [line for line in lines if line.strip()]
     if len(nonempty) < 8:
         return False
-    hits = sum(bool(PAGEREF_RE.search(l)) for l in nonempty)
+    hits = sum(bool(PAGEREF_RE.search(line)) for line in nonempty)
     return hits >= 8 and hits / len(nonempty) >= 0.4
 
 
