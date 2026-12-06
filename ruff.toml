@@ -1,0 +1,10 @@
+# Lint settings used locally and in CI (`ruff check .`).
+target-version = "py311"
+line-length = 130
+extend-exclude = ["notebooks"]
+
+[lint]
+# E/W: style errors, F: undefined or unused names, B: likely bugs.
+select = ["E", "W", "F", "B"]
+# Long lines are common in the hand-written term map and test messages.
+ignore = ["E501"]
