@@ -57,7 +57,7 @@ class Searcher:
     def __init__(self, clauses, embedder="auto"):
         self.clauses = clauses
         self.docs = [c["title"] + ". " + c["text"] for c in clauses]
-        self.bm25 = BM25Okapi([tokenize(c["title"] + " " + d) for c, d in zip(clauses, self.docs)])
+        self.bm25 = BM25Okapi([tokenize(c["title"] + " " + d) for c, d in zip(clauses, self.docs, strict=True)])
         self.title_bm25 = BM25Okapi([tokenize(c["title"]) or ["_"] for c in clauses])
         self.embedder_name, self._embed, self.doc_vecs = self._build_embedder(embedder)
 
