@@ -116,6 +116,8 @@ class Searcher:
         titles : also rank by clause HEADING match (hybrid mode only). Defaults to the value of expand.
         dedupe : show each clause once (its best passage); other matching passages of the same
                  clause are merged into result['context'] so nothing is silently dropped."""
+        if not tokenize(query):
+            return []  # nothing searchable (empty, spaces or punctuation): ranking would just list arbitrary clauses
         titles = expand if titles is None else titles
         qx = analyze_query(query)["expanded"] if expand else query
         bm = self.bm25.get_scores(tokenize(qx))

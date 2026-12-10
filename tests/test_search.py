@@ -50,6 +50,11 @@ with_titles = S.search("Can I build up to the edge of my land", mode="hybrid", k
 check("heading match helps: a clause whose TITLE says 'margin' ranks in the top 3",
       any(r["clause_no"] in ("7.1", "7.3") for r in with_titles))
 
+for empty in ("", "   ", "?!"):
+    for mode in ("hybrid", "keyword", "semantic"):
+        check(f"a question with nothing to search ({empty!r}, {mode}) returns no clauses",
+              S.search(empty, mode=mode) == [])
+
 failed = results.count(False)
 
 
