@@ -102,6 +102,7 @@ Of the 8 answers given to answerable questions, **6 cited the expected clause** 
 
 - Tables are the hard part: margins, heights and FSI values often sit in tables that plain-text extraction handles poorly. The tool may point to the right section while the table values look jumbled.
 - Scanned (image-only) PDFs are not supported; there is no OCR.
+- Several clauses can apply to one question, and two provisions can appear to conflict. The tool shows the relevant clauses and checks every quote and number against them, but it has no precedence rules, no conflict flag and no amendment tracking, so it does not decide which clause wins. The reader has to compare the clauses shown.
 - Only the documents you load are searched. One document (Part II of CGDCR 2017) is loaded by default; amendments and later versions are not tracked.
 - The term map is hand-written and covers about a dozen topics. Anything outside it relies on semantic search alone.
 - The score-based evidence check is unreliable on this data (see Results); do not treat its refusals, or its silence, as a safety guarantee.
