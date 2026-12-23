@@ -1,10 +1,16 @@
+<img src="docs/banner.svg" width="100%" alt="Clause Finder. Ask about Gujarat's building rules in plain words. Code checks each quote against the regulation, word for word.">
+
 # Clause finder: plain-language search over Gujarat building regulations
+
+**[Try the live demo](https://clause-finder.streamlit.app)**
 
 [![tests](https://github.com/Pritam-chavhan/clause-finder/actions/workflows/tests.yml/badge.svg)](https://github.com/Pritam-chavhan/clause-finder/actions/workflows/tests.yml)
 
 Ask a question the way you would ask a person ("Can I build right up to the edge of my land?"). The tool finds the relevant clauses, explains them in simple language, and shows the **original text, page and source** so you can check it.
 
 **Status: working prototype, not validated with real users. Research aid only, not legal or engineering advice.**
+
+<img src="docs/example-answer.png" width="720" alt="The demo answering 'Can the rainwater from my roof be drained onto my neighbour's plot?' with a short answer, the exact quote from clause 6.7.3 and the result of the automatic checks.">
 
 ## What it does
 
