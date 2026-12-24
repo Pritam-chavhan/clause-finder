@@ -1,4 +1,4 @@
-<img src="docs/banner.svg" width="100%" alt="Clause Finder. Ask about Gujarat's building rules in plain words. Code checks each quote against the regulation, word for word.">
+<picture><source media="(max-width: 640px)" srcset="docs/banner-phone.svg"><img src="docs/banner.svg" width="100%" alt="Clause Finder, live prototype. Ask about building rules in plain words. Code checks every quote before you see it."></picture>
 
 # Clause finder: plain-language search over Gujarat building regulations
 
@@ -14,12 +14,19 @@ Ask a question the way you would ask a person ("Can I build right up to the edge
 
 ## What it does
 
+<picture><source media="(max-width: 640px)" srcset="docs/architecture-phone.svg"><img src="docs/architecture.svg" width="100%" alt="A question is matched to regulatory terms, searched by keyword and by meaning, merged, and drafted by Gemini with quotes. Code checks the quotes, numbers and clauses, then a second model call reviews the answer. It either passes or the AI text is withheld."></picture>
+
 1. **Understands everyday wording.** A hand-written map (`concepts.py`) links everyday phrases to regulatory terms (for example "edge of my land" -> margin, setback), fixes common spelling mistakes, and lists details that usually change the answer (plot size, road width and so on).
 2. **Finds clauses** with hybrid retrieval: BM25 keyword search plus MiniLM embeddings, combined with Reciprocal Rank Fusion.
 3. **Refuses when evidence is weak.** If nothing relevant is found, it says so instead of guessing.
 4. **Writes a plain-language answer using only the retrieved clauses** (Gemini), then **checks it in code**: every quote must appear word for word in the clause it names, every number must appear in the clause it is attributed to, and every cited clause must have been retrieved. If a check fails, the AI text is withheld.
 5. **Gets a second opinion.** A separate model call reads the question, the cited clause text and the draft, and says whether the clauses really answer *this* question (not a special case such as a basement, heritage area or fuelling station). If not, the tool says it cannot answer.
 6. **Keeps original and AI text visibly separate** in the interface.
+
+## Example questions
+
+- Can the rainwater from my roof be drained onto my neighbour's plot? It answers from clause 6.7.3.
+- What happens if the house I bought was constructed without following the approved building plan? The loaded rules don't cover this, so it replies "Not enough verified information".
 
 ## Files
 
